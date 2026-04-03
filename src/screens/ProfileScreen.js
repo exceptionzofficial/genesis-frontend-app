@@ -125,7 +125,7 @@ const ProfileScreen = () => {
   return (
     <View style={styles.container}>
       <Header title="App Settings" subtitle="Google Review Configuration" />
-      
+
       <ScrollView showsVerticalScrollIndicator={false}>
         {/* <View style={styles.header}>
           <View style={styles.avatarBorder}>
@@ -150,7 +150,7 @@ const ProfileScreen = () => {
                   style={styles.qrInput}
                   placeholder="Genesis Furniture"
                   value={storeInfo.name}
-                  onChangeText={v => setStoreInfo({...storeInfo, name: v})}
+                  onChangeText={v => setStoreInfo({ ...storeInfo, name: v })}
                 />
               </View>
 
@@ -160,7 +160,7 @@ const ProfileScreen = () => {
                   style={styles.qrInput}
                   placeholder="+91 98765 43210"
                   value={storeInfo.phone}
-                  onChangeText={v => setStoreInfo({...storeInfo, phone: v})}
+                  onChangeText={v => setStoreInfo({ ...storeInfo, phone: v })}
                   keyboardType="phone-pad"
                 />
               </View>
@@ -171,19 +171,19 @@ const ProfileScreen = () => {
                   style={styles.qrInput}
                   placeholder="hello@shop.com"
                   value={storeInfo.email}
-                  onChangeText={v => setStoreInfo({...storeInfo, email: v})}
+                  onChangeText={v => setStoreInfo({ ...storeInfo, email: v })}
                   autoCapitalize="none"
                   keyboardType="email-address"
                 />
               </View>
 
-              <Text style={styles.inputLabel}>Website</Text>
+              <Text style={styles.inputLabel}>Store Website</Text>
               <View style={styles.inputContainer}>
                 <TextInput
                   style={styles.qrInput}
                   placeholder="www.genesis.com"
                   value={storeInfo.website}
-                  onChangeText={v => setStoreInfo({...storeInfo, website: v})}
+                  onChangeText={v => setStoreInfo({ ...storeInfo, website: v })}
                   autoCapitalize="none"
                 />
               </View>
@@ -191,9 +191,9 @@ const ProfileScreen = () => {
               <Text style={styles.inputLabel}>Logo URL (or Upload)</Text>
               <View style={styles.actionRow}>
                 {storeInfo.logo ? (
-                  <Image 
-                    source={{ uri: storeInfo.logo }} 
-                    style={{ width: 44, height: 44, borderRadius: 10, backgroundColor: '#F3F4F6' }} 
+                  <Image
+                    source={{ uri: storeInfo.logo }}
+                    style={{ width: 44, height: 44, borderRadius: 10, backgroundColor: '#F3F4F6' }}
                   />
                 ) : null}
                 <View style={[styles.inputContainer, { flex: 1 }]}>
@@ -201,7 +201,7 @@ const ProfileScreen = () => {
                     style={styles.qrInput}
                     placeholder="https://..."
                     value={storeInfo.logo}
-                    onChangeText={v => setStoreInfo({...storeInfo, logo: v})}
+                    onChangeText={v => setStoreInfo({ ...storeInfo, logo: v })}
                     autoCapitalize="none"
                   />
                 </View>
@@ -209,9 +209,9 @@ const ProfileScreen = () => {
                   <ImageIcon size={20} color={Colors.primary} />
                 </TouchableOpacity>
               </View>
-              
-              <TouchableOpacity 
-                style={[styles.saveBtn, { marginTop: 10 }, savingStore && { opacity: 0.7 }]} 
+
+              <TouchableOpacity
+                style={[styles.saveBtn, { marginTop: 10 }, savingStore && { opacity: 0.7 }]}
                 onPress={saveStoreInfo}
                 disabled={savingStore}
               >
@@ -231,9 +231,9 @@ const ProfileScreen = () => {
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>BUSINESS INSIGHTS</Text>
           <Card style={styles.menuCard}>
-            <MenuItem 
-              icon={BarChart3} 
-              label="Advanced Analytics" 
+            <MenuItem
+              icon={BarChart3}
+              label="Advanced Analytics"
               onPress={() => navigation.navigate('Analytics')}
             />
           </Card>
@@ -280,10 +280,10 @@ const ProfileScreen = () => {
                   autoCapitalize="none"
                 />
               </View>
-              
+
               <View style={styles.actionRow}>
-                <TouchableOpacity 
-                  style={[styles.saveBtn, saving && { opacity: 0.7 }]} 
+                <TouchableOpacity
+                  style={[styles.saveBtn, saving && { opacity: 0.7 }]}
                   onPress={saveSettings}
                   disabled={saving}
                 >
