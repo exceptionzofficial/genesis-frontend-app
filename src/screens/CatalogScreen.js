@@ -9,7 +9,7 @@ import Header from '../components/Header';
 import LinearGradient from 'react-native-linear-gradient';
 
 // Dynamic categories derived from products
-const DEFAULT_CATEGORIES = ["All", "Sofa", "Bed", "Table", "Chair", "Mattress", "Recliner", "Cabinet"];
+const DEFAULT_CATEGORIES = ["All", "Sofa", "Bed", "Dining Tables", "Office Chair", "Mattress", "Visitor Chair", "Wardrobes", "Plastic Chairs", "Steel"];
 
 const CatalogScreen = ({ navigation }) => {
   const [products, setProducts] = useState([]);

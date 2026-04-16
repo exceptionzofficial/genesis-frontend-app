@@ -9,7 +9,31 @@ import {
 import { Colors } from '../theme/colors';
 import { productApi } from '../services/api';
 
-const CATEGORIES = ["Sofa", "Bed", "Table", "Chair", "Mattress", "Recliner", "Cabinet", "Add Category"];
+const CATEGORIES = [
+  "Office Chair",
+  "Visitor Chair",
+  "Dining Tables",
+  "Sofa - Wooden",
+  "Mattress",
+  "Cart - Full Team",
+  "Plywood",
+  "TV Showcase",
+  "Stand",
+  "Wardrobes 3, 4 Doors",
+  "Dressing Tables",
+  "Office Tables",
+  "Executive Table",
+  "Shoe Racks",
+  "Plastic Chairs",
+  "Steel",
+  "Sofa",
+  "Bed",
+  "Table",
+  "Chair",
+  "Recliner",
+  "Cabinet",
+  "Add Category"
+];
 const PRESET_COLORS = [
   '#5D4037', '#3E2723', '#8D6E63', '#2C1E1A', 
   '#2E7D32', '#1B5E20', '#C8E6C9', '#43A047',
@@ -359,11 +383,13 @@ const ManageProductScreen = ({ navigation, route }) => {
           <View style={styles.modalContent}>
             <View style={styles.modalHeader}>
               <Text style={styles.modalTitle}>Select Category</Text>
-              <IconButton icon="close" onPress={() => setShowCatPicker(false)} />
+              <TouchableOpacity onPress={() => setShowCatPicker(false)} style={styles.closeBtn}>
+                <X size={24} color={Colors.text} />
+              </TouchableOpacity>
             </View>
             <FlatList
               data={CATEGORIES}
-              keyExtractor={item => item}
+              keyExtractor={(item, index) => `cat-${index}`}
               renderItem={({ item }) => (
                 <TouchableOpacity 
                   style={styles.catItem} 
@@ -371,11 +397,13 @@ const ManageProductScreen = ({ navigation, route }) => {
                     setProduct({ ...product, category: item });
                     setShowCatPicker(false);
                   }}
+                  activeOpacity={0.6}
                 >
                   <Text style={[styles.catText, product.category === item && styles.catTextActive]}>{item}</Text>
                   {product.category === item && <Check size={20} color={Colors.primary} />}
                 </TouchableOpacity>
               )}
+              showsVerticalScrollIndicator={false}
             />
           </View>
         </View>
@@ -455,6 +483,7 @@ const styles = StyleSheet.create({
   modalOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'flex-end' },
   modalContent: { backgroundColor: '#fff', borderTopLeftRadius: 32, borderTopRightRadius: 32, padding: 20, maxHeight: '80%' },
   modalHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 },
+  closeBtn: { padding: 4 },
   modalTitle: { fontSize: 18, fontWeight: '900', color: Colors.text },
   catItem: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 18, borderBottomWidth: 1, borderBottomColor: Colors.border + '50' },
   catText: { fontSize: 16, fontWeight: '700', color: Colors.secondary },
